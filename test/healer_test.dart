@@ -43,7 +43,7 @@ void main() {
 
   test(
     'A3: iyileştirme 20 can verir, maxHealth\'i geçmez, ölüyü diriltmez',
-    skip: 'A3 görevi',
+
     () {
       final healer = Healer('Şifa');
       final ally = Warrior('Aslan')..takeDamage(50); // 70/120

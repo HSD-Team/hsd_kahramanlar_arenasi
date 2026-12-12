@@ -11,6 +11,14 @@ mixin CanHeal on Character {
 
   /// Müttefikini iyileştirir ve olanı anlatan bir cümle döndürür.
   String heal(Character ally) {
+    if (!ally.isAlive) {
+      return '${ally.name} artık iyileştirilemez.';
+    }
+
+    ally.receiveHealing(healPower);
+    return '$name, ${ally.name} karakterini $healPower can iyileştirdi';
+  }
+
     // TODO(A3) · Kolay: İyileştirme
     // Ne yapacaksınız: Müttefikin canını healPower kadar artırın.
     // Adımlar:
@@ -19,6 +27,6 @@ mixin CanHeal on Character {
     //   2) Değilse ally.receiveHealing(healPower) çağırın (can, maxHealth'i zaten geçmez).
     //   3) Şunu döndürün: '$name, ${ally.name} karakterini $healPower can iyileştirdi.'
     // Bitti mi?: test/healer_test.dart → A3 testi skip'siz geçer.
-    return '$name iyileştirmeyi henüz bilmiyor (A3 görevi).';
+    //return '$name iyileştirmeyi henüz bilmiyor (A3 görevi).'
   }
-}
+
