@@ -15,6 +15,20 @@ class Mage extends Character {
 
   @override
   String attack(Character target) {
+
+      if (mana >= fireballCost) {
+        mana = mana - fireballCost;
+        int damage = attackPower * 2;
+        target.takeDamage(damage);
+        return '$name Ateş Topu fırlattı! ${target.name} $damage hasar aldı.';
+      } else {
+        target.takeDamage(attackPower);
+        mana = mana + 5;
+        return '$name asasıyla vurdu: ${target.name} $attackPower hasar aldı. (mana: $mana)';
+      }
+    }
+
+
     // TODO(A1) · Kolay: Büyücünün Ateş Topu
     // Ne yapacaksınız: Şu an büyücü de herkes gibi normal vuruyor. Ateş Topu'nu ekleyin.
     // Adımlar:
@@ -24,7 +38,8 @@ class Mage extends Character {
     //   2) Değilse: hedefe attackPower kadar hasar verin, manayı 5 artırın ve şunu döndürün:
     //      '$name asasıyla vurdu: ${target.name} $attackPower hasar aldı. (mana: $mana)'
     // Bitti mi?: test/mage_test.dart'taki test skip'siz geçer.
-    target.takeDamage(attackPower);
-    return '$name asasıyla vurdu: ${target.name} $attackPower hasar aldı.';
+    //target.takeDamage(attackPower);
+   // return '$name asasıyla vurdu: ${target.name} $attackPower hasar aldı.';
   }
-}
+
+
