@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 void main() {
   test(
     'Ateş Topu 10 mana harcar; mana bitince büyücü asasıyla vurup mana toplar',
-    skip: 'A1 görevi',
+
     () {
       final mage = Mage('Merlin');
       final target = Warrior('Kaya');
